@@ -1,2 +1,48 @@
-# anl_ethernet_10_100_1000_docs
-anl_ethernet_10_100_1000_docs
+# AnadoLogic 10/100/1000 Ethernet MAC
+
+**Full-duplex Ethernet with 32-bit AXI4-Stream frame ports, GMII/MII, an RGMII adapter and optional AXI4-Lite control**
+
+`anl_ethernet_10_100_1000` · Engineering preview · 29 December 2026
+
+[**Open the datasheet (PDF)**](docs/anl_ethernet_10_100_1000_datasheet.pdf) · [Native interface](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
+
+Connect packet processing logic to a 10, 100 or 1,000 Mb/s Ethernet PHY. The VHDL-93 MAC buffers whole frames, adds padding and FCS on transmit, and checks incoming frames before delivery. The extended profile detects magic packets even when the application stops draining its receive queue.
+
+![Independent transmit and receive buffers connect FPGA logic to an external PHY. Wake detection precedes the receive FIFO.](docs/images/architecture.svg)
+
+## Choose an interface
+
+| | Native | Compact AXI4-Lite | Extended AXI4-Lite |
+| --- | --- | --- | --- |
+| Control | Direct signals | Register bank | Register bank with atomic configuration updates |
+| Link management | External | Autonomous RTL8211EG | External link state with optional host MDIO and polling |
+| Application packets | 32-bit TX and RX | Same streams | Same streams with RX VLAN metadata |
+| Monitoring | Eight counters | Counters and IRQ | Saturating statistics, masked IRQ and wake output |
+| Additional functions | Address filtering | Software filter settings | Magic and unicast wake, sleep gating, 802.3x PAUSE, 802.1Q tag detection |
+| Synthesized LUTs | 851 | 1,278 | 3,346 |
+
+All three configurations use 8 KiB per direction by default. The core handles Ethernet frames at layer 2. IP, UDP and TCP processing can be added above its packet streams. Half-duplex collision handling, jumbo frames, DMA and transport offload are outside this build.
+
+## What was tested?
+
+| Board and interface | Status | Scope |
+| --- | --- | --- |
+| AX7101 Ethernet4 · GMII / MII | **Passed** | 87,300 compared replies across 1,000, 100 and 10 Mb/s, followed by 11 automatic-recovery replies. Zero recorded errors or drops in this run. |
+| AX7101 Ethernet4 · Extended | **Passed** | Magic and unicast wake, IRQ and sleep, VLAN tag readback and PAUSE counter checks at all three speeds. |
+| AXKU3 · RGMII | **Pending** | Separate board validation is planned at all three speeds. |
+
+## Inspect the evidence
+
+| Report | Contents |
+| --- | --- |
+| [Utilization](reports/utilization.md) | Core synthesis and routed example counts on Artix-7 |
+| [Timing](reports/timing.md) | Input and output margins, clock assumptions and CDC review |
+| [Verification](reports/verification.md) | 17 Questa cases, independent randomized wake checks and a negative control |
+| [Hardware validation](reports/validation.md) | Speed-by-speed results and [measured counts in CSV](reports/ax7101_e4_20261229.csv) |
+| [Reproduction](reports/reproduction.md) | Physical setup, frame format, procedure and artifact fingerprints |
+
+## Commercial IP
+
+The implementation, self-checking testbenches, build scripts and hardware tools are supplied separately. This public repository contains the documentation and test evidence. [Contact AnadoLogic](mailto:info@anadologic.com) for commercial access and license terms.
+
+[AnadoLogic](https://www.anadologic.com/) · [Documentation notice](NOTICE.md)

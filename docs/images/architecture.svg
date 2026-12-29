@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="388" viewBox="0 0 515 194" role="img"><title>The MAC buffers complete TX and RX frames across independent clocks. Optional control and PHY management use separate interfaces.</title>
+<rect x="0" y="0" width="515" height="194" rx="0" fill="#F1F6F7"/>
+<rect x="95" y="11" width="325" height="117" rx="5" fill="#FFFFFF"/>
+<text x="106" y="28" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#006F75" text-anchor="start">10/100/1000 ETHERNET MAC</text>
+<text x="409" y="28" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="9" fill="#455E6E" text-anchor="end">Full duplex</text>
+<rect x="10" y="37" width="67" height="87" rx="4" fill="#123641"/>
+<rect x="438" y="37" width="67" height="87" rx="4" fill="#123641"/>
+<text x="43.5" y="61" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">FPGA</text>
+<text x="43.5" y="73" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">logic</text>
+<text x="43.5" y="99" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#FFFFFF" text-anchor="middle">32-bit AXIS</text>
+<text x="471.5" y="60" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">External</text>
+<text x="471.5" y="73" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">PHY</text>
+<text x="471.5" y="94" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#FFFFFF" text-anchor="middle">GMII / MII</text>
+<text x="471.5" y="105" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#FFFFFF" text-anchor="middle">or RGMII</text>
+<rect x="106" y="38" width="98" height="35" rx="3" fill="#D9F5F1"/>
+<text x="155.0" y="52" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">TX packet FIFO</text>
+<text x="155.0" y="64" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#006F75" text-anchor="middle">Store and forward</text>
+<rect x="228" y="38" width="180" height="35" rx="3" fill="#D9F5F1"/>
+<text x="318.0" y="52" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">TX framing</text>
+<text x="318.0" y="64" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#006F75" text-anchor="middle">Preamble, padding, FCS, gap</text>
+<rect x="106" y="82" width="98" height="35" rx="3" fill="#D9F5F1"/>
+<text x="155.0" y="96" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">RX packet FIFO</text>
+<text x="155.0" y="108" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#006F75" text-anchor="middle">Commit on success</text>
+<rect x="228" y="82" width="180" height="35" rx="3" fill="#D9F5F1"/>
+<text x="318.0" y="96" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">RX checks and wake detection</text>
+<text x="318.0" y="108" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8" fill="#006F75" text-anchor="middle">Filter, length, FCS, optional WoL</text>
+<path d="M77 55 L106 55" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M106 55 L102.5691652745447 57.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M106 55 L102.5691652745447 52.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M106 99 L77 99" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M77 99 L80.4308347254553 96.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M77 99 L80.4308347254553 101.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M204 55 L228 55" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M228 55 L224.5691652745447 57.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M228 55 L224.5691652745447 52.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M228 99 L204 99" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M204 99 L207.4308347254553 96.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M204 99 L207.4308347254553 101.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M408 55 L438 55" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M438 55 L434.56916527454473 57.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M438 55 L434.56916527454473 52.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M438 99 L408 99" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M408 99 L411.43083472545527 96.94345603338755" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M408 99 L411.43083472545527 101.05654396661245" stroke="#006F75" stroke-width="1" fill="none"/>
+<text x="91" y="50" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="7" fill="#006F75" text-anchor="middle">TX</text>
+<text x="91" y="94" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="7" fill="#006F75" text-anchor="middle">RX</text>
+<rect x="10" y="142" width="276" height="29" rx="3" fill="#FFFFFF"/>
+<rect x="310" y="142" width="195" height="29" rx="3" fill="#FFFFFF"/>
+<text x="148" y="160" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">Native inputs or AXI4-Lite registers</text>
+<text x="407" y="160" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#123641" text-anchor="middle">PHY management via MDIO</text>
+<path d="M152 142 L152 117" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M152 117 L154.05654396661245 120.4308347254553" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M152 117 L149.94345603338755 120.4308347254553" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M360 117 L360 142" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M360 142 L357.9434560333875 138.5691652745447" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M360 142 L362.0565439666125 138.5691652745447" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M470 142 L470 124" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M470 124 L472.0565439666125 127.4308347254553" stroke="#006F75" stroke-width="1" fill="none"/>
+<path d="M470 124 L467.9434560333875 127.4308347254553" stroke="#006F75" stroke-width="1" fill="none"/>
+<text x="257" y="185" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.7" fill="#455E6E" text-anchor="middle">Wake detection precedes the RX FIFO, so an application stall cannot hide a wake frame.</text>
+</svg>

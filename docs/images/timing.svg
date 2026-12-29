@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="342" viewBox="0 0 515 171" role="img"><title>An AXI4-Stream source holds the final two valid bytes and TLAST during one cycle of backpressure.</title>
+<rect x="0" y="0" width="515" height="171" rx="0" fill="#F1F6F7"/>
+<text x="14" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#006F75" text-anchor="start">Clock edge</text>
+<rect x="90" y="10" width="80" height="20" rx="2" fill="#123641"/>
+<text x="130" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="173" y="10" width="80" height="20" rx="2" fill="#123641"/>
+<text x="213" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="256" y="10" width="80" height="20" rx="2" fill="#123641"/>
+<text x="296" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="339" y="10" width="80" height="20" rx="2" fill="#123641"/>
+<text x="379" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="422" y="10" width="80" height="20" rx="2" fill="#123641"/>
+<text x="462" y="23" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="14" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">TVALID</text>
+<rect x="90" y="32" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="173" y="32" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="256" y="32" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#95470D" text-anchor="middle">1</text>
+<rect x="339" y="32" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="422" y="32" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="45" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">0</text>
+<text x="14" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">TREADY</text>
+<rect x="90" y="54" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="173" y="54" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="256" y="54" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#95470D" text-anchor="middle">0</text>
+<rect x="339" y="54" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="422" y="54" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="67" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<text x="14" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">TDATA</text>
+<rect x="90" y="76" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">D3..D0</text>
+<rect x="173" y="76" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">D7..D4</text>
+<rect x="256" y="76" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#95470D" text-anchor="middle">D9..D8</text>
+<rect x="339" y="76" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">D9..D8</text>
+<rect x="422" y="76" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="89" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">-</text>
+<text x="14" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">TKEEP</text>
+<rect x="90" y="98" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1111</text>
+<rect x="173" y="98" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1111</text>
+<rect x="256" y="98" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#95470D" text-anchor="middle">0011</text>
+<rect x="339" y="98" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">0011</text>
+<rect x="422" y="98" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="111" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">-</text>
+<text x="14" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">TLAST</text>
+<rect x="90" y="120" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">0</text>
+<rect x="173" y="120" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">0</text>
+<rect x="256" y="120" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#95470D" text-anchor="middle">1</text>
+<rect x="339" y="120" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">1</text>
+<rect x="422" y="120" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="133" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.8" fill="#123641" text-anchor="middle">0</text>
+<text x="14" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="start">Transfer</text>
+<rect x="90" y="142" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="130" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#123641" text-anchor="middle">4 bytes</text>
+<rect x="173" y="142" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="213" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#123641" text-anchor="middle">4 bytes</text>
+<rect x="256" y="142" width="80" height="20" rx="2" fill="#FEF3E7"/>
+<text x="296" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#95470D" text-anchor="middle">Stall</text>
+<rect x="339" y="142" width="80" height="20" rx="2" fill="#D9F5F1"/>
+<text x="379" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#123641" text-anchor="middle">2 bytes</text>
+<rect x="422" y="142" width="80" height="20" rx="2" fill="#FFFFFF"/>
+<text x="462" y="155" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.8" fill="#123641" text-anchor="middle">Idle</text>
+</svg>
