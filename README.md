@@ -2,7 +2,7 @@
 
 **Full-duplex Ethernet with 32-bit AXI4-Stream frame ports, GMII/MII, an RGMII adapter and optional AXI4-Lite control**
 
-`anl_ethernet_10_100_1000` · Engineering preview · 29 December 2026
+`anl_ethernet_10_100_1000` · **Version 1.0.0** · 29 December 2026
 
 [**Open the datasheet (PDF)**](docs/anl_ethernet_10_100_1000_datasheet.pdf) · [Native interface](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
 

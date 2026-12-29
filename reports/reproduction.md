@@ -44,3 +44,11 @@ Use the same direct PC port and board. The separate image runs bounded, FPGA-gen
 | --- | --- |
 | BIT | `326496572e059a42c56b35b904cee56d7af36687cdb1974cac861afb8b17213c` |
 | LTX | `218cdffca6e651604679eb2e23e5b7718f95e0cdccfb228e7c16f264af5d0063` |
+
+## Version 1.0.0 package verification
+
+An independent extraction of the customer ZIP passed all 99 file checks. QuestaSim 10.7c ran the full portable regression, six RGMII cases and nine load cases. The negative control detected an intentionally corrupted FCS. Replaying the saved hardware logs reproduced all three published CSVs, including the PC receive shortfalls.
+
+Vivado 2023.2 rebuilt the AX7101 Ethernet4, AXKU3 echo and AXKU3 traffic-generator examples from the extracted sources. For these three builds, the FPGA configuration payload and debug probes matched the original measured exports byte for byte. The BIT file timestamps differed. The separate Ethernet1 example passed its build checks. Only Ethernet4 has passing AX7101 cable measurements.
+
+The package checks ran offline. See [hardware validation](validation.md) for the physical tests and [sustained traffic](line_rate.md) for the performance limits.
