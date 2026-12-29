@@ -41,8 +41,10 @@ All three configurations use 8 KiB per direction by default. The core handles Et
 | [Hardware validation](reports/validation.md) | Per-speed results with CSV files for [AX7101 Ethernet4](reports/ax7101_e4_20261229.csv) and [AXKU3](reports/axku3_20261229.csv) |
 | [Reproduction](reports/reproduction.md) | Physical setup, frame format, procedure and artifact fingerprints |
 
-## Commercial IP
+## Commercial package
 
-The implementation, self-checking testbenches, build scripts and hardware tools are supplied separately. This public repository contains the documentation and test evidence. [Contact AnadoLogic](mailto:info@anadologic.com) for commercial access and license terms.
+The purchasing company can use and modify the IP worldwide, indefinitely, across unlimited projects. It may sell finished products incorporating the IP. Access is limited to the company's own employees. The commercial license prohibits redistribution of the original or modified core as reusable IP and disclaims warranties to the extent permitted by law.
 
-[AnadoLogic](https://www.anadologic.com/) · [Documentation notice](NOTICE.md)
+This repository contains documentation and test evidence. The implementation, tests, scripts, board examples and complete English and Turkish license are supplied separately. See the [documentation notice](NOTICE.md).
+
+[AnadoLogic](https://www.anadologic.com/) · [Contact the engineering team](mailto:info@anadologic.com)
