@@ -1,0 +1,6 @@
+test,speed_mbps,passes,verified_replies,sweep_bytes_per_direction,pc_tx,mac_rx,ignored,mac_tx,filtered_delta,rx_edges_per_ms,phy_address,phy_id,physr,fcs_errors,phy_errors,length_errors,overflow,tx_rejects,capture_drops,nic_errors_and_discards
+sweep,1000,20,29100,22901700,29103,29102,2,29100,73,124999,1,0x937C4032,0x102E,0,0,0,0,0,0,0
+sweep,100,20,29100,22901700,29103,29102,2,29100,70,25000,1,0x937C4032,0x101E,0,0,0,0,0,0,0
+sweep,10,20,29100,22901700,29103,29102,2,29100,132,2500,1,0x937C4032,0x100E,0,0,0,0,0,0,0
+recovery,1000,1,11,,11,11,0,11,40,125000,1,0x937C4032,0x102E,0,0,0,0,0,0,0
+cable,1000,1,11,,11,11,0,11,40,125005,1,0x937C4032,0x182E,0,0,0,0,0,0,0

@@ -12,3 +12,7 @@ Vivado 2023.2 targeted XC7A100T-2FGG484. The first three entries are separate ou
 The extended profile includes software MDIO and polling, destination policy, saturating statistics, PAUSE and Wake-on-LAN. The E4 fixture uses the autonomous PHY manager in place of the software MDIO master. It also contains echo logic, the board clock tree, I/O registers, activity probes, an AXI4-Lite test master and JTAG debug.
 
 The fixture occupies 9.81% of the part's LUTs and 7.91% of its registers. Each RAM word stores four bytes plus end-of-frame information. Different buffer depths, optional functions, FPGA families and synthesis strategies can change the counts. See the [timing report](timing.md) for routed margin.
+
+## AXKU3 native RGMII fixture
+
+Vivado 2023.2 placed and routed a separate design on the XCKU3P-FFVB676-2-E. The complete fixture used 3,126 CLB LUTs, 5,866 CLB registers, 8 RAMB36E2 blocks, 0 DSPs and 17 bonded I/Os. The counts include a native MAC with 16 KiB per direction, the RGMII DDR interface and delays, clock selection, PHY manager, echo responder, clock counter and JTAG debug. They describe the whole board example.

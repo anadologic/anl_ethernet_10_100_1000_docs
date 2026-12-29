@@ -2,7 +2,7 @@
 
 Use the implementation and bench tools supplied with the commercial IP. This public repository distributes measurement summaries and interface documentation.
 
-## Hardware setup
+## AX7101 Ethernet4 setup
 
 1. Use an AX7101 with factory GMII straps, XC7A100T-2FGG484 and RTL8211EG. Connect **Ethernet4** directly to a dedicated gigabit-capable PC adapter with a four-pair cable. Connect JTAG and power.
 2. Keep the PC port on automatic negotiation. Use a WinPcap-compatible driver and Python 3.9 or later. The test uses raw Ethernet frames and needs no IP address.
@@ -21,6 +21,17 @@ Use the implementation and bench tools supplied with the commercial IP. This pub
 
 These hashes identify the tested export. A new implementation may produce a different bitstream, including different header timestamps. Repeat the timing checks and board tests for each delivered build.
 
-## RGMII status
+## AXKU3 RGMII setup
 
-The separate AXKU3 carrier with ACKU3 module is the planned RGMII hardware target. Its acceptance run requires a separate bitstream, RGMII delay configuration and measured packet checks at each speed. No E4 result is counted toward that board.
+1. Use the ACKU3 module with an XCKU3P-FFVB676-2-E on the AXKU3 carrier. Confirm 1.8 V at bank 65 and the PHY interface, factory PHY clock delays and the board variant with RXC on V23. Leave the FMC connector empty. Connect power, JTAG and the dedicated gigabit PC adapter directly to the RJ45 port.
+2. Build the native RGMII fixture with Vivado 2023.2. Check the DDR constraints on both edges, the five calibrated input delays, clock selections and the matching 15-bus debug probe file. Load the volatile image through JTAG.
+3. Read the PHY ID and resolved status over MDIO. The measured unit returned `0x937C4032` at address 1. Advertise 1,000, 100 and 10 Mb/s full duplex in turn. Require a matching NIC speed and an RX clock count within 2% of 125,000, 25,000 or 2,500 rising edges per millisecond respectively.
+4. Follow the frame, comparison and negative-probe procedures in steps 5 and 6 above. Compare NIC and FPGA counters at each speed. Restore all three advertisements, confirm the 1 Gb/s link and verify 11 replies.
+5. For the separate cable test, start with an active 1 Gb/s link. Unplug only the Ethernet cable for five seconds. Verify that link goes down and packet counters clear. Reconnect to the same port, confirm link recovery and check 11 further replies. The last row of the [AXKU3 CSV](axku3_20261229.csv) records this test.
+
+| AXKU3 export | SHA-256 |
+| --- | --- |
+| BIT | `cdaaceb164380da7bc728da223cd94c7dfdbb651252b6c503c55c19073d4c290` |
+| LTX | `8615b5ea04d5d6c2c217c24903602e25365f62b8c6486eab9cd0bde9ba31d0c8` |
+
+The AXKU3 example uses the native profile. The AX7101 extended feature sequence applies only to Ethernet4.

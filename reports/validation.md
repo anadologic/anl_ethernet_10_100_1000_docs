@@ -1,10 +1,14 @@
 # Hardware validation
 
+Both fixtures passed at all three speeds. Each completed its own 87,300-reply sweep.
+
+[AX7101 Ethernet4 · GMII/MII](#ax7101-ethernet4-managed-image-20-passes) · [AXKU3 · RGMII](#axku3-rgmii-at-three-speeds) · [AXKU3 measurement CSV](axku3_20261229.csv)
+
+## AX7101 Ethernet4 managed image, 20 passes
+
 **AX7101 Ethernet4 passed at 1,000, 100 and 10 Mb/s on 29 December 2026.** The managed profile ran in an XC7A100T-2FGG484 with an RTL8211EG PHY at address 1. A dedicated Realtek PCIe GbE adapter connected directly to the board. The PC compared the complete application bytes of every response, in order.
 
-[Measured results in CSV](ax7101_e4_20261229.csv) · [Setup and reproduction](reproduction.md) · [Timing](timing.md)
-
-## Managed image, 20 passes
+[AX7101 Ethernet4 measurement CSV](ax7101_e4_20261229.csv) · [Setup and reproduction](reproduction.md) · [Timing](timing.md)
 
 | Interface | Negotiated rate | Checked replies | Bytes each way | RX edges per ms | TX edges per ms | Errors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,7 +22,7 @@ At each speed the PC sent 29,103 frames. Two additional station-addressed negati
 
 Restoring all speed advertisements negotiated 1 Gb/s. Eleven further requests returned correctly. This tested automatic renegotiation. A physical unplug/replug on E4 remains untested.
 
-## Separate feature checks
+## AX7101 Ethernet4 feature checks
 
 | Check | 1,000 | 100 | 10 | Observation |
 | --- | --- | --- | --- | --- |
@@ -30,6 +34,26 @@ Restoring all speed advertisements negotiated 1 Gb/s. Eleven further requests re
 
 The wake and IRQ signals were observed inside the FPGA through JTAG. An external power controller was outside the fixture. PAUSE packet contents, CRC and automatic threshold feedback have separate simulation checks. The PC sweep measures interoperability and packet integrity. It does not establish sustainable full-duplex throughput.
 
-## Other interfaces
+## Other AX7101 ports
 
-The E1 and E2 trials did not produce packet replies. Their receive inputs remained static on this setup, including in an independent pin monitor. Only Ethernet4 is qualified by these results. The AXKU3 RGMII board run is pending and has no hardware pass claim.
+The E1 and E2 trials did not produce packet replies. Their receive inputs remained static on this setup, including in an independent pin monitor. Only Ethernet4 is qualified on the AX7101.
+
+## AXKU3 RGMII at three speeds
+
+**The native RGMII design passed at 1,000, 100 and 10 Mb/s on 29 December 2026.** The ACKU3 module on the AXKU3 carrier used an XCKU3P-2 and a JL21xx PHY. Clause 22 returned ID `0x937C4032` at address 1. The FPGA checked the receive clock on V23 against the resolved PHY speed. The directly connected Realtek PCIe GbE adapter confirmed full duplex at each speed.
+
+| Rate | Passes | Checked replies | Bytes each way | RX edges per ms | PHY status | Errors |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| 1,000 Mb/s | 20 | 29,100 | 22,901,700 | 124,999 | `0x102E` | 0 |
+| 100 Mb/s | 20 | 29,100 | 22,901,700 | 25,000 | `0x101E` | 0 |
+| 10 Mb/s | 20 | 29,100 | 22,901,700 | 2,500 | `0x100E` | 0 |
+
+Each pass exercised every length from 60 through 1,514 bytes before FCS. The PC compared the complete response bytes and order. This AXKU3 run alone accounts for **87,300 verified sweep replies and 68,705,100 bytes per direction**. The totals exclude exploratory runs, negative probes and recovery traffic.
+
+At each speed the PC sent 29,103 frames. The application ignored a reply marker and a different EtherType. A foreign destination was filtered. The MAC accepted 29,102 frames and sent 29,100 replies. Background frames also contribute to the filter count. The FCS, PHY, length, overflow and TX rejection counters all remained zero. The PC reported no capture drops, NIC errors or discards.
+
+Restoring all advertisements produced a 1 Gb/s link and 11 correct replies. The physical RJ45 disconnect cleared the packet counters and deasserted the link. Reconnecting the cable restored 1 Gb/s without reprogramming the FPGA. All 11 additional replies matched.
+
+The RX clock and PHY status columns are end-of-test samples. This fixture has no separate TX clock or link-drop counter. The sweeps check interoperability and data integrity. They do not measure sustained throughput. The wake, VLAN and PAUSE results above apply to the extended profile on AX7101 Ethernet4.
+
+[AXKU3 measurements in CSV](axku3_20261229.csv) · [Setup and export hashes](reproduction.md) · [Routed timing](timing.md)

@@ -29,16 +29,16 @@ All three configurations use 8 KiB per direction by default. The core handles Et
 | --- | --- | --- |
 | AX7101 Ethernet4 · GMII / MII | **Passed** | 87,300 compared replies across 1,000, 100 and 10 Mb/s, followed by 11 automatic-recovery replies. Zero recorded errors or drops in this run. |
 | AX7101 Ethernet4 · Extended | **Passed** | Magic and unicast wake, IRQ and sleep, VLAN tag readback and PAUSE counter checks at all three speeds. |
-| AXKU3 · RGMII | **Pending** | Separate board validation is planned at all three speeds. |
+| AXKU3 · Native RGMII | **Passed** | 87,300 replies at 1,000, 100 and 10 Mb/s, with zero recorded packet errors or capture drops. Verified 11 replies after automatic renegotiation and 11 after a physical reconnect. |
 
 ## Inspect the evidence
 
 | Report | Contents |
 | --- | --- |
-| [Utilization](reports/utilization.md) | Core synthesis and routed example counts on Artix-7 |
+| [Utilization](reports/utilization.md) | Artix-7 core synthesis and routed examples on Artix-7 and Kintex UltraScale+ |
 | [Timing](reports/timing.md) | Input and output margins, clock assumptions and CDC review |
-| [Verification](reports/verification.md) | 17 Questa cases, independent randomized wake checks and a negative control |
-| [Hardware validation](reports/validation.md) | Speed-by-speed results and [measured counts in CSV](reports/ax7101_e4_20261229.csv) |
+| [Verification](reports/verification.md) | 17 portable and six RGMII board cases in Questa, randomized wake checks and a negative control |
+| [Hardware validation](reports/validation.md) | Per-speed results with CSV files for [AX7101 Ethernet4](reports/ax7101_e4_20261229.csv) and [AXKU3](reports/axku3_20261229.csv) |
 | [Reproduction](reports/reproduction.md) | Physical setup, frame format, procedure and artifact fingerprints |
 
 ## Commercial IP

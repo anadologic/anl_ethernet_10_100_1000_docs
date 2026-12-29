@@ -22,7 +22,7 @@ The full-duplex MAC has independent packet memories for transmit and receive. Bo
 | 100 Mb/s | 4 bits, low nibble first | 25 MHz | Duplicate a nibble on both edges |
 | 1,000 Mb/s | 8 bits | 125 MHz | Low then high nibble on successive edges |
 
-Deassert the link before changing speed. A link change flushes both packet buffers. Source logic must restart a discarded frame from the beginning. Use the board-specific DDR registers and clock alignment required by the PHY. The AXKU3 hardware test is pending.
+Deassert the link before changing speed. A link change flushes both packet buffers. Source logic must restart a discarded frame from the beginning. Use the board-specific DDR registers and clock alignment required by the PHY. The [AXKU3 native RGMII example](../reports/validation.md) passed at all three rates. Its PHY manager waits for both the resolved speed and a matching receive clock before it enables traffic.
 
 ## Packet transfers
 

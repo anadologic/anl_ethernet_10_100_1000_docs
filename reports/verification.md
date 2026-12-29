@@ -16,4 +16,15 @@ The wire reference computes the checksum independently and checks every octet on
 
 Questa reported **83.22% merged code coverage by file** for the instrumented RTL and responder. The long size sweeps ran without coverage recording. The percentage measures code coverage, including branch, expression, condition, FSM and toggle bins. It does not quantify protocol compliance.
 
-[Measured GMII and MII results](validation.md) are reported separately. The AXKU3 RGMII hardware run remains pending.
+## Separate AXKU3 RGMII simulation
+
+All six additional tests passed using the Vivado 2023.2 VHDL primitive models at 1 ps resolution. These cases are separate from the 17 portable cases and the coverage percentage above.
+
+| Tests | Checks |
+| --- | --- |
+| JL21xx manager | Clause 22 scan and recovery, unsupported IDs, page restore, full-duplex advertisements, missing acknowledgments and link transitions |
+| RX clock monitor | Missing clock, 125 / 25 / 2.5 MHz, mismatched speed, clock interruption, restart and reset |
+| RGMII adapter, three rates | Six valid lengths per rate, DDR edge ordering, slow-rate nibble duplication, independent FCS, receive errors and response suppression |
+| Full board model | MDIO negotiation from 1,000 to 100 to 10 Mb/s, forwarded TX clock periods of 8, 40 and 400 ns and three checked frames at each speed. RXC lagged data by 1.1, 2.0 and 2.9 ns for 60, 61 and 1,514 bytes respectively. |
+
+The board model uses a passive debug monitor and shortened management timers. See [physical measurements](validation.md) for the direct PC tests.

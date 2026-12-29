@@ -22,4 +22,19 @@ The external receive window is 0.400 through 5.600 ns relative to RXC, including
 * Gray transfers have point-to-point delay and skew constraints. Configuration uses a held snapshot and separate acknowledgments from the media domains. The forwarded clock itself is an output reference. MDIO has explicit input and output path bounds.
 * The debug implementation also reports LUT equation and unused-route warnings. Static timing closure does not replace an integration-specific CDC review or a board-level timing characterization.
 
-The numbers apply to the E4 GMII/MII fixture. RGMII requires separate DDR, clock-skew and I/O timing checks on AXKU3.
+## AXKU3 RGMII timing
+
+Vivado 2023.2 implemented the native RGMII fixture on an XCKU3P-FFVB676-2-E. All 7,701 routable nets were fully routed with zero routing errors. Worst setup, hold and pulse-width slacks were **+0.108 ns, +0.005 ns and +0.333 ns** respectively. The minimum reported bus-skew slack was +3.194 ns. The limiting hold path runs between bits 1 and 31 of the internal TX CRC register. The limiting setup path launches TXD[0] at 1 Gb/s. Each entry below is the worst slack in ns across four data pins and one control pin.
+
+| Path | Rising setup | Falling setup | Rising hold | Falling hold |
+| --- | ---: | ---: | ---: | ---: |
+| RX capture at 125 MHz | 0.192 | 0.191 | 0.700 | 0.690 |
+| TX launch at 125 MHz | 0.108 | 0.128 | 0.198 | 0.183 |
+| TX launch at 25 MHz | 0.137 | 0.157 | 0.198 | 0.183 |
+| TX launch at 2.5 MHz | 0.137 | 0.157 | 0.198 | 0.183 |
+
+The RX model uses an 8 ns period, a 1.1–2.9 ns transition window at each clock edge and 850 ps of calibrated delay on each data and control input. TXC is forwarded in phase. The TX budget assumes 2 ns of internal PHY delay and allows ±0.8 ns of FPGA data-to-clock skew. These are implementation assumptions. The physical packet test does not measure analog margins.
+
+There were no unclocked registers or unconstrained internal endpoints. Three timing checks need interpretation. TXC is a forwarded clock reference. The input of the final TX mux carries both slow clock choices. MDIO uses explicit 18 ns datapath bounds in both directions and appears as a partial input delay. These are separate from the DDR data and control checks.
+
+Five critical CDC-13 entries refer to the select pins of two BUFGCTRL clock muxes. One path appears under two clocks. All source clocks run continuously. The manager disables the datapath during the change and waits for a consistent PHY report and matching RX clock. No waiver was applied. Review the clock switches and PHY delay assumptions for each integration.
