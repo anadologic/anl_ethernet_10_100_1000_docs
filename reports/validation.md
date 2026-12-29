@@ -1,12 +1,17 @@
 # Hardware validation
 
-Both fixtures passed at all three speeds. Each completed its own 87,300-reply sweep.
+Both fixtures passed at all three speeds. Each completed its own 87,300-reply sweep. The photographs show the physical connections. The host checker and FPGA counters provide the measurements below.
 
 [AX7101 Ethernet4 · GMII/MII](#ax7101-ethernet4-managed-image-20-passes) · [AXKU3 · RGMII](#axku3-rgmii-at-three-speeds) · [AXKU3 measurement CSV](axku3_20261229.csv)
 
 ## AX7101 Ethernet4 managed image, 20 passes
 
 **AX7101 Ethernet4 passed at 1,000, 100 and 10 Mb/s on 29 December 2026.** The managed profile ran in an XC7A100T-2FGG484 with an RTL8211EG PHY at address 1. A dedicated Realtek PCIe GbE adapter connected directly to the board. The PC compared the complete application bytes of every response, in order.
+
+<p align="center">
+  <a href="../docs/images/ax7101-ethernet4.png"><img src="../docs/images/ax7101-ethernet4.png" width="270" alt="AX7101 with a black cable in Ethernet4, the rightmost RJ45 jack next to the power connector."></a><br>
+  <em>AX7101 · The GMII/MII tests used Ethernet4, the jack closest to the power connector.</em>
+</p>
 
 [AX7101 Ethernet4 measurement CSV](ax7101_e4_20261229.csv) · [Setup and reproduction](reproduction.md) · [Timing](timing.md)
 
@@ -41,6 +46,11 @@ The E1 and E2 trials did not produce packet replies. Their receive inputs remain
 ## AXKU3 RGMII at three speeds
 
 **The native RGMII design passed at 1,000, 100 and 10 Mb/s on 29 December 2026.** The ACKU3 module on the AXKU3 carrier used an XCKU3P-2 and a JL21xx PHY. Clause 22 returned ID `0x937C4032` at address 1. The FPGA checked the receive clock on V23 against the resolved PHY speed. The directly connected Realtek PCIe GbE adapter confirmed full duplex at each speed.
+
+<p align="center">
+  <a href="../docs/images/axku3.png"><img src="../docs/images/axku3.png" width="361" alt="AXKU3 carrier with the black RJ45 cable, JTAG ribbon, red UART cable and power lead connected."></a><br>
+  <em>AXKU3 · The RGMII tests used the RJ45 jack beside the red USB-UART cable.</em>
+</p>
 
 | Rate | Passes | Checked replies | Bytes each way | RX edges per ms | PHY status | Errors |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |

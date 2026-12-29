@@ -4,7 +4,7 @@ Use the implementation and bench tools supplied with the commercial IP. This pub
 
 ## AX7101 Ethernet4 setup
 
-1. Use an AX7101 with factory GMII straps, XC7A100T-2FGG484 and RTL8211EG. Connect **Ethernet4** directly to a dedicated gigabit-capable PC adapter with a four-pair cable. Connect JTAG and power.
+1. Use an AX7101 with factory GMII straps, XC7A100T-2FGG484 and RTL8211EG. Connect **[Ethernet4](../docs/images/ax7101-ethernet4.png)** directly to a dedicated gigabit-capable PC adapter with a four-pair cable. Connect JTAG and power.
 2. Keep the PC port on automatic negotiation. Use a WinPcap-compatible driver and Python 3.9 or later. The test uses raw Ethernet frames and needs no IP address.
 3. Generate the Ethernet4 project with Vivado 2023.2. Check setup, hold, skew, DRC and the matched 23-bus VIO probe file before loading the image into FPGA RAM.
 4. Advertise each full-duplex rate separately. Verify PHY resolution, receive and transmit edge counts and the PC link speed before traffic.
@@ -23,7 +23,7 @@ These hashes identify the tested export. A new implementation may produce a diff
 
 ## AXKU3 RGMII setup
 
-1. Use the ACKU3 module with an XCKU3P-FFVB676-2-E on the AXKU3 carrier. Confirm 1.8 V at bank 65 and the PHY interface, factory PHY clock delays and the board variant with RXC on V23. Leave the FMC connector empty. Connect power, JTAG and the dedicated gigabit PC adapter directly to the RJ45 port.
+1. Use the ACKU3 module with an XCKU3P-FFVB676-2-E on the AXKU3 carrier. Confirm 1.8 V at bank 65 and the PHY interface, factory PHY clock delays and the board variant with RXC on V23. Leave the FMC connector empty. Connect power, JTAG and the dedicated gigabit PC adapter directly to the [RJ45 port beside the UART connector](../docs/images/axku3.png).
 2. Build the native RGMII fixture with Vivado 2023.2. Check the DDR constraints on both edges, the five calibrated input delays, clock selections and the matching 15-bus debug probe file. Load the volatile image through JTAG.
 3. Read the PHY ID and resolved status over MDIO. The measured unit returned `0x937C4032` at address 1. Advertise 1,000, 100 and 10 Mb/s full duplex in turn. Require a matching NIC speed and an RX clock count within 2% of 125,000, 25,000 or 2,500 rising edges per millisecond respectively.
 4. Follow the frame, comparison and negative-probe procedures in steps 5 and 6 above. Compare NIC and FPGA counters at each speed. Restore all three advertisements, confirm the 1 Gb/s link and verify 11 replies.

@@ -32,6 +32,14 @@ All three configurations use 8 KiB per direction by default. The core handles Et
 | AXKU3 · Native RGMII | **Passed** | 87,300 replies at 1,000, 100 and 10 Mb/s, with zero recorded packet errors or capture drops. Verified 11 replies after automatic renegotiation and 11 after a physical reconnect. |
 | AXKU3 · Sustained rate | **PHY loopback passed** | 498,688,591 frames checked in six 30-second trials and a five-minute gigabit run. The separate direct-PC test had receive shortfalls. See [results by size](reports/line_rate.md). |
 
+## Validation hardware
+
+| [AX7101 Ethernet4 · GMII/MII](reports/validation.md#ax7101-ethernet4-managed-image-20-passes) | [AXKU3 · RGMII](reports/validation.md#axku3-rgmii-at-three-speeds) |
+| :---: | :---: |
+| <a href="docs/images/ax7101-ethernet4.png"><img src="docs/images/ax7101-ethernet4.png" width="180" alt="AX7101 with a black cable in Ethernet4, the rightmost RJ45 jack next to the power connector."></a> | <a href="docs/images/axku3.png"><img src="docs/images/axku3.png" width="241" alt="AXKU3 carrier with the black RJ45 cable, JTAG ribbon, red UART cable and power lead connected."></a> |
+
+Select a photograph for the full-resolution view or a board name for the measured results.
+
 ## Inspect the evidence
 
 | Report | Contents |
@@ -40,7 +48,7 @@ All three configurations use 8 KiB per direction by default. The core handles Et
 | [CDC review](reports/cdc.md) | Disposition of critical findings and clock and reset assumptions on three routed examples |
 | [Timing](reports/timing.md) | Input and output margins, clock assumptions and CDC review |
 | [Verification](reports/verification.md) | 17 portable and six RGMII board cases in Questa, randomized wake checks and a negative control |
-| [Hardware validation](reports/validation.md) | Per-speed results with CSV files for [AX7101 Ethernet4](reports/ax7101_e4_20261229.csv) and [AXKU3](reports/axku3_20261229.csv) |
+| [Hardware validation](reports/validation.md) | Board photographs and per-speed results with CSV files for [AX7101 Ethernet4](reports/ax7101_e4_20261229.csv) and [AXKU3](reports/axku3_20261229.csv) |
 | [Reproduction](reports/reproduction.md) | Physical setup, frame format, procedure and artifact fingerprints |
 
 ## Commercial package
