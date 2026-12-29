@@ -35,3 +35,12 @@ These hashes identify the tested export. A new implementation may produce a diff
 | LTX | `8615b5ea04d5d6c2c217c24903602e25365f62b8c6486eab9cd0bde9ba31d0c8` |
 
 The AXKU3 example uses the native profile. The AX7101 extended feature sequence applies only to Ethernet4.
+
+## AXKU3 traffic-generator image
+
+Use the same direct PC port and board. The separate image runs bounded, FPGA-generated traffic. Verify the fitted PHY ID and RXC, then run each size at each rate with local loopback enabled. Reset the PHY, negotiate each rate with the PC and repeat the TX measurements using that port's unicast address. Compare all PC deltas and restore the normal responder. The [test report](line_rate.md) gives the acceptance criteria and observed shortfalls.
+
+| AXKU3 load export | SHA-256 |
+| --- | --- |
+| BIT | `326496572e059a42c56b35b904cee56d7af36687cdb1974cac861afb8b17213c` |
+| LTX | `218cdffca6e651604679eb2e23e5b7718f95e0cdccfb228e7c16f264af5d0063` |

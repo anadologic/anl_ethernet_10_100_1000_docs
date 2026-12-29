@@ -28,3 +28,7 @@ All six additional tests passed using the Vivado 2023.2 VHDL primitive models at
 | Full board model | MDIO negotiation from 1,000 to 100 to 10 Mb/s, forwarded TX clock periods of 8, 40 and 400 ns and three checked frames at each speed. RXC lagged data by 1.1, 2.0 and 2.9 ns for 60, 61 and 1,514 bytes respectively. |
 
 The board model uses a passive debug monitor and shortened management timers. See [physical measurements](validation.md) for the direct PC tests.
+
+## Traffic generator and checker
+
+Nine additional Questa cases exercised the two frame sizes and a negative control at all three speeds. In each negative case the checker detected eight damaged frames and 15 spacing or width events. The final run had no simulator errors or warnings. These tests are separate from the portable coverage totals. See [hardware results](line_rate.md).

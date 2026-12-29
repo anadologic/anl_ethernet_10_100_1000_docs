@@ -38,3 +38,7 @@ The RX model uses an 8 ns period, a 1.1–2.9 ns transition window at each clock
 There were no unclocked registers or unconstrained internal endpoints. Three timing checks need interpretation. TXC is a forwarded clock reference. The input of the final TX mux carries both slow clock choices. MDIO uses explicit 18 ns datapath bounds in both directions and appears as a partial input delay. These are separate from the DDR data and control checks.
 
 Five critical CDC-13 entries refer to the select pins of two BUFGCTRL clock muxes. One path appears under two clocks. All source clocks run continuously. The manager disables the datapath during the change and waits for a consistent PHY report and matching RX clock. No waiver was applied. Review the clock switches and PHY delay assumptions for each integration.
+
+## Post-route review
+
+The [CDC report](cdc.md) covers the routed Ethernet4 and both AXKU3 examples. It lists each finding by rule, the rationale for accepting it in this fixture and the conditions for repeating the review. No CDC waiver was applied.

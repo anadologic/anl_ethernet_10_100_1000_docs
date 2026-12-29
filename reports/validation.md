@@ -57,3 +57,7 @@ Restoring all advertisements produced a 1 Gb/s link and 11 correct replies. The 
 The RX clock and PHY status columns are end-of-test samples. This fixture has no separate TX clock or link-drop counter. The sweeps check interoperability and data integrity. They do not measure sustained throughput. The wake, VLAN and PAUSE results above apply to the extended profile on AX7101 Ethernet4.
 
 [AXKU3 measurements in CSV](axku3_20261229.csv) · [Setup and export hashes](reproduction.md) · [Routed timing](timing.md)
+
+## Sustained traffic
+
+The [separate load report](line_rate.md) records the three-speed PHY loopback and direct-PC tests. The [CSV](axku3_rate_20261229.csv) preserves PC shortfalls. These frames are excluded from the reply sweeps.

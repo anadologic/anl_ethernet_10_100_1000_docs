@@ -8,3 +8,5 @@
 * Added six RGMII simulation cases, AXKU3 implementation results and 87,300 checked hardware replies across three rates. Verified automatic recovery at 1 Gb/s and an independent physical reconnect.
 
 This preview describes an engineering build. It does not establish a commercial release version or certification.
+* Added the reference-design CDC review and AXKU3 sustained traffic measurements, including the PC receive shortfalls.
+* Aligned the commercial package description and documentation notice with the UART and I2C product format.
