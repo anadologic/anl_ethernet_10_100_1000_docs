@@ -2,7 +2,7 @@
 
 **Full-duplex Ethernet with 32-bit AXI4-Stream frame ports, GMII/MII, an RGMII adapter and optional AXI4-Lite control**
 
-`anl_ethernet_10_100_1000` · **Version 1.0.0** · 29 December 2026
+`anl_ethernet_10_100_1000` · **Version 1.0.1** · 30 December 2026 · [Commercial license](LICENSE)
 
 [**Open the datasheet (PDF)**](docs/anl_ethernet_10_100_1000_datasheet.pdf) · [Native interface](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
 
@@ -19,11 +19,15 @@ Connect packet processing logic to a 10, 100 or 1,000 Mb/s Ethernet PHY. The VHD
 | Application packets | 32-bit TX and RX | Same streams | Same streams with RX VLAN metadata |
 | Monitoring | Eight counters | Counters and IRQ | Saturating statistics, masked IRQ and wake output |
 | Additional functions | Address filtering | Software filter settings | Magic and unicast wake, sleep gating, 802.3x PAUSE, 802.1Q tag detection |
-| Synthesized LUTs | 851 | 1,278 | 3,346 |
+| Vivado IP Catalog | No | Yes | Yes |
+| Synthesized LUTs | 851 | 1,278 | 3,345 |
+| Board tests | AXKU3 | Simulation only | AX7101 |
 
 All three configurations use 8 KiB per direction by default. The core handles Ethernet frames at layer 2. IP, UDP and TCP processing can be added above its packet streams. Half-duplex collision handling, jumbo frames, DMA and transport offload are outside this build.
 
 ## What was tested?
+
+The board tests ran on 29 December 2026 with v1.0.0. The corrected logic is not part of any board image. A rebuild of the AX7101 Ethernet4 image from the v1.0.1 sources produced the same FPGA configuration data, and the VHDL of the AXKU3 images is unchanged. The measurements therefore apply to this release.
 
 | Board and interface | Status | Scope |
 | --- | --- | --- |
@@ -47,14 +51,15 @@ Select a photograph for the full-resolution view or a board name for the measure
 | [Utilization](reports/utilization.md) | Artix-7 core synthesis and routed examples on Artix-7 and Kintex UltraScale+ |
 | [CDC review](reports/cdc.md) | Disposition of critical findings and clock and reset assumptions on three routed examples |
 | [Timing](reports/timing.md) | Input and output margins, clock assumptions and CDC review |
-| [Verification](reports/verification.md) | 17 portable and six RGMII board cases in Questa, randomized wake checks and a negative control |
+| [Verification](reports/verification.md) | 18 portable, six RGMII and nine load cases in Questa and Vivado XSim, 170 injected faults, randomized wake checks and a negative control |
+| [Vivado IP Catalog](reports/ip_catalog.md) | Both packaged wrappers placed and routed in nine AMD families, dialog checks and a block design simulation |
 | [Hardware validation](reports/validation.md) | Board photographs and per-speed results with CSV files for [AX7101 Ethernet4](reports/ax7101_e4_20261229.csv) and [AXKU3](reports/axku3_20261229.csv) |
 | [Reproduction](reports/reproduction.md) | Physical setup, frame format, procedure and artifact fingerprints |
 
 ## Commercial package
 
-The purchasing company can use and modify the IP worldwide, indefinitely, across unlimited projects. It may sell finished products incorporating the IP. Access is limited to the company's own employees. The commercial license prohibits redistribution of the original or modified core as reusable IP and disclaims warranties to the extent permitted by law.
+The licensed package includes the VHDL-93 source, two Vivado IP Catalog packages, self-checking tests, build scripts, the AX7101 and AXKU3 examples and the PC test programs. Individuals and organizations can purchase the IP. The purchaser may use and modify it indefinitely, with no limit on projects, products, units, sites or locations, and may sell finished products that contain it.
 
-This repository contains documentation and test evidence. The implementation, tests, scripts, board examples and complete English and Turkish license are supplied separately. See the [documentation notice](NOTICE.md).
+The IP itself may not be redistributed, resold or shared with any other party. Read the complete [commercial license](LICENSE) before purchase. It disclaims warranties and limits liability to the extent permitted by law. This public repository contains documentation and test results. See the [documentation notice](NOTICE.md).
 
 [AnadoLogic](https://www.anadologic.com/) · [Contact the engineering team](mailto:info@anadologic.com)

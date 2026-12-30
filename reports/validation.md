@@ -2,6 +2,8 @@
 
 Both fixtures passed at all three speeds. Each completed its own 87,300-reply sweep. The photographs show the physical connections. The host checker and FPGA counters provide the measurements below.
 
+**Version 1.0.1:** these measurements were made with the v1.0.0 images on 29 December 2026. The corrected logic is not part of any board image. A rebuild of the AX7101 Ethernet4 image from the v1.0.1 sources produced the same FPGA configuration data, and the VHDL of the AXKU3 images is unchanged. The measurements therefore apply to this release. The board tests were not repeated.
+
 [AX7101 Ethernet4 · GMII/MII](#ax7101-ethernet4-managed-image-20-passes) · [AXKU3 · RGMII](#axku3-rgmii-at-three-speeds) · [AXKU3 measurement CSV](axku3_20261229.csv)
 
 ## AX7101 Ethernet4 managed image, 20 passes

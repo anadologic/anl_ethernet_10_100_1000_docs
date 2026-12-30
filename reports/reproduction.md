@@ -45,6 +45,14 @@ Use the same direct PC port and board. The separate image runs bounded, FPGA-gen
 | BIT | `326496572e059a42c56b35b904cee56d7af36687cdb1974cac861afb8b17213c` |
 | LTX | `218cdffca6e651604679eb2e23e5b7718f95e0cdccfb228e7c16f264af5d0063` |
 
+## Version 1.0.1 package verification
+
+On 30 December 2026, a fresh extraction of the customer ZIP passed all 132 file checks. From that extraction, QuestaSim 10.7c and Vivado XSim 2023.2 each ran the 18 portable cases, the six RGMII cases and the nine load cases. The negative control detected an intentionally corrupted FCS. Replaying the saved hardware logs reproduced all three published CSVs, including the PC receive shortfalls. Both [IP Catalog packages](ip_catalog.md) were regenerated from the extracted sources and matched the supplied files.
+
+The AX7101 Ethernet4 image was rebuilt from the v1.0.1 sources on 30 December 2026 with Vivado 2023.2. The 3,825,788 bytes of FPGA configuration data after the BIT header are identical to the image that ran on the board, with SHA-256 `150c38f8b5958280113fd024bb85bf0d4192648dd50c280638c1507ecd3edf4a`. The corrected MDIO flags belong to the host MDIO option, which this image leaves out.
+
+The AXKU3 images use the native MAC, the RGMII adapter and the JL21xx manager. Their VHDL and constraints are unchanged. The build script now accepts folder names with spaces and is otherwise the same. These images were not rebuilt. No board was programmed for v1.0.1.
+
 ## Version 1.0.0 package verification
 
 An independent extraction of the customer ZIP passed all 99 file checks. QuestaSim 10.7c ran the full portable regression, six RGMII cases and nine load cases. The negative control detected an intentionally corrupted FCS. Replaying the saved hardware logs reproduced all three published CSVs, including the PC receive shortfalls.

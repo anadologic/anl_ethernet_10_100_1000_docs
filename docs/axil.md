@@ -2,6 +2,16 @@
 
 The compact and extended profiles have different software interfaces. Read the ID at byte offset 0x00 before writing anything. Each supports independent AW and W channels, one pending write and one pending read, 32-bit little-endian register words and byte enables. Unaligned addresses, unmapped words and writes to read-only registers return SLVERR. W1C means write one to clear. A coincident event takes priority over clearing a sticky bit.
 
+## Vivado IP Catalog
+
+The customer package includes both profiles in its `ip/` folder. Add that folder as an IP repository in Vivado. They appear in the catalog and in block designs as **AnadoLogic 10/100/1000 Ethernet MAC** and **AnadoLogic 10/100/1000 Ethernet MAC, extended**.
+
+* `s_axi`, `s_axis_tx` and `m_axis_rx` share the clock `clk` and the active-low reset `rstn`. The interrupt is active high and level sensitive.
+* `clk`, `tx_clk_i` and `rx_clk_i` each need a clock definition. The packages constrain the crossings between them during implementation. They do not constrain the PHY pins.
+* The dialogs set the buffer depths and the frequency of `clk`, which determines the MDIO timing. The extended dialog also selects the optional functions.
+
+The [package report](../reports/ip_catalog.md) lists the nine AMD families and the checks.
+
 ## Compact profile
 
 The compact profile includes the RTL8211EG manager. Its PHY reset stays asserted while the run bit is clear. At power-up, write 0x35 to control to run with broadcast reception and all three full-duplex modes enabled. To change configuration, clear only bit 0 first.
@@ -27,7 +37,7 @@ The integration supplies the actual link and speed to the datapath. Optional Cla
 | 04 | Control | TX enable bit 0, RX enable 1, external echo gate output 2, clear error counters pulse 3. Reset 7. The gate is available to application logic. |
 | 08 | IFG | Byte times. Reset 12. Values below 12 produce a 12-byte gap. |
 | 0C, 10 | Station | Low 32 and high 16 bits. Reset address 02:00:00:00:00:01. |
-| 14 | Status | Speed bits 1 through 0, link 2, IRQ 3, stale MDIO 4. Bits 8 through 11 indicate transmitted XOFF, received pause, FIFO request and effective request. |
+| 14 | Status | Speed bits 1 through 0, link 2, IRQ 3, stale MDIO 4. With host MDIO, link is the last polled BMSR link bit. Without it, link follows the external input. Bits 8 through 11 indicate transmitted XOFF, received pause, FIFO request and effective request. |
 | 18, 1C | Error counters | Saturating bytes. TX rejection is in byte 2. RX bytes count aggregate errors, FCS errors, overflow and aggregate errors. |
 | 20 | Destination filter | Promiscuous bit 0, station unicast 1, broadcast 2, multicast 3. Default 1. The E4 fixture starts with 2. |
 | 24, 28, 2C | IRQ | Pending W1C, enable mask and live event vector. Bits 0 through 8 cover RX good, TX good, RX error, FCS, RX overflow, TX error, TX overflow, link edge and wake. |
@@ -39,6 +49,8 @@ The integration supplies the actual link and speed to the datapath. Optional Cla
 | 48, 4C, 50 | MDIO reads | Read data plus clear-on-read valid bit 16. Status has busy 0, clear-on-read error 8 and divider 23 through 16. Divider is programmable at 50. MDC frequency is `f_clk / (2 * (divider + 1))`. |
 
 Poll BUSY until clear before an atomic change. Set HOLD, write the station address and policy, and write 3 to configuration. Wait for BUSY and DIRTY to clear, then clear HOLD. The two clocks apply their snapshots between frames. A stopped media clock can delay the acknowledgment indefinitely. Use a software timeout. A COMMIT issued while BUSY returns SLVERR.
+
+The valid flag at 48 and the error flag at 4C stay set until a read returns them, also when the read coincides with the end of a transfer. In v1.0.0 such a read could lose the flag.
 
 ## Wake-on-LAN
 
